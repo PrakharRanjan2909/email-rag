@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  provider  String
+  tenantId  String?
+  createdAt DateTime  @default(now())
+  mailboxes Mailbox[]
+  emails    Email[]
+}
+
+model Mailbox {
+  id           String    @id @default(cuid())
+  userId       String    @unique
+  user         User      @relation(fields: [userId], references: [id])
+  lastSyncedAt DateTime?
+  deltaToken   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Email {
+  id             String         @id @default(cuid())
+  userId         String
+  user           User           @relation(fields: [userId], references: [id])
+  messageId      String         @unique // Graph internetMessageId
+  threadId       String?
+  subject        String
+  fromAddress    String
+  toAddresses    String
+  ccAddresses    String?
+  sentAt         DateTime
+  isForwarded    Boolean        @default(false)
+  hasAttachments Boolean        @default(false)
+  rawHeaders     String?
+  htmlBody       String?
+  textBody       String?
+  snippet        String?
+  providerUid    String? // Graph message id
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  summaries      EmailSummary[]
+  attachments    Attachment[]
+
+  // ✅ Put indexes INSIDE the model
+  @@index([userId, sentAt])
+  @@index([fromAddress, sentAt])
+}
+
+model Attachment {
+  id         String  @id @default(cuid())
+  emailId    String
+  email      Email   @relation(fields: [emailId], references: [id])
+  filename   String
+  mime       String?
+  size       Int?
+  downloadId String? // reserved if you later add download proxy
+}
+
+model EmailSummary {
+  id           String   @id @default(cuid())
+  emailId      String
+  email        Email    @relation(fields: [emailId], references: [id])
+  summaryText  String
+  actionsJson  String? // JSON array as string
+  entitiesJson String? // JSON array as string
+  model        String?
+  promptHash   String?
+  createdAt    DateTime @default(now())
+}

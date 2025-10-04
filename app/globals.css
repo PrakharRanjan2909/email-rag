@@ -1,0 +1,22 @@
+:root {
+  --bg: #0b0c10;
+  --panel: #111217;
+  --panel-2: #151822;
+  --card: #191c28;
+  --border: #262b3a;
+  --text: #e9edf1;
+  --muted: #a7afbe;
+
+  --primary: #3b82f6;
+  --success: #22c55e;
+  --focus: #94b7ff;
+
+  --radius: 12px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.25);
+
+  --gap: 16px;
+  --gap-lg: 20px;
+  --gap-xl: 28px;
+}
