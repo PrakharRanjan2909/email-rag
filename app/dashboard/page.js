@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Filters from "@/components/Filters";
 import EmailCard from "@/components/EmailCard";
 import styles from "./DashboardPage.module.css";
+import RagSearch from "@/components/RagSearch";
 
 export default function DashboardPage() {
   const [sender, setSender] = useState("");
@@ -45,6 +46,7 @@ export default function DashboardPage() {
   return (
     <main className={styles.shell}>
       <Header />
+      <RagSearch />
       <section className={styles.toolbar}>
         <input
           placeholder="Sender email e.g. taxsutra@taxsutra.com"
