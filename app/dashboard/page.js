@@ -76,6 +76,8 @@ export default function DashboardPage() {
                 senderEmail: sender,
                 mode: "backfill",
                 provider,
+                dateFrom: "2025-10-07",
+                dateTo: "2025-10-08",
               }),
             });
             setLoadingFetch(false);
@@ -98,6 +100,8 @@ export default function DashboardPage() {
                 senderEmail: sender,
                 mode: "delta",
                 provider,
+                dateFrom: "2025-10-01",
+                dateTo: "2025-10-31",
               }),
             });
             setLoadingFetch(false);
