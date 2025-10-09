@@ -1544,7 +1544,7 @@ export async function POST(req) {
       let page = await graphListMessagesBySender(
         session.accessToken,
         senderEmail,
-        25
+        50
       );
 
       while (true) {
