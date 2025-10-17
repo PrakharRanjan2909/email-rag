@@ -1461,6 +1461,7 @@ import {
   graphDeltaInbox,
   graphGetAttachments,
   graphListMessagesBySender,
+  graphListAllMessagesBySender,
 } from "@/lib/graph";
 import { parseForwardInfo } from "@/lib/mail/forwardParse";
 import { sanitizeEmailHtml, snippetFromText } from "@/lib/mail/sanitize";
@@ -1544,7 +1545,7 @@ export async function POST(req) {
       let page = await graphListMessagesBySender(
         session.accessToken,
         senderEmail,
-        50
+        1000
       );
 
       while (true) {

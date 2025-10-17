@@ -12,6 +12,9 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(false);
   const [items, setItems] = useState([]);
   const [provider, setProvider] = useState("azure"); // 'azure' | 'gemini'
+
+  const [dateFrom, setDateFrom] = useState("2025-08-01");
+  const [dateTo, setDateTo] = useState("2025-09-08"); // Current date
   const [filters, setFilters] = useState({
     attachments: false,
     forwarded: false,
@@ -55,6 +58,23 @@ export default function DashboardPage() {
           className={styles.input}
         />
 
+        {/* Add date inputs */}
+        <input
+          type="date"
+          value={dateFrom}
+          onChange={(e) => setDateFrom(e.target.value)}
+          className={styles.input}
+          title="From date"
+        />
+
+        <input
+          type="date"
+          value={dateTo}
+          onChange={(e) => setDateTo(e.target.value)}
+          className={styles.input}
+          title="To date"
+        />
+
         {/* Provider select */}
         <select
           className={styles.select}
@@ -69,17 +89,61 @@ export default function DashboardPage() {
         <button
           onClick={async () => {
             setLoadingFetch(true);
-            await fetch("/api/fetch", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                senderEmail: sender,
-                mode: "backfill",
-                provider,
-                dateFrom: "2025-10-01",
-                dateTo: "2025-10-07",
-              }),
-            });
+            const requestBody = {
+              senderEmail: sender,
+              mode: "backfill",
+              provider,
+              dateFrom,
+              dateTo,
+            };
+            console.log("Fetching emails with params:", requestBody);
+            // console.log("Sending request:", requestBody); // Debug log
+            // await fetch("/api/fetch", {
+            //   method: "POST",
+            //   headers: { "Content-Type": "application/json" },
+            //   body: JSON.stringify({
+            //     senderEmail: sender,
+            //     mode: "backfill",
+            //     provider,
+            //     dateFrom: "2025-08-01",
+            //     dateTo: "2025-09-08",
+            //   }),
+            // });
+            // setLoadingFetch(false);
+            // await load();
+            // const response = await fetch("/api/fetch", {
+            //   method: "POST",
+            //   headers: { "Content-Type": "application/json" },
+            //   body: JSON.stringify(requestBody),
+            // });
+
+            // const result = await response.json();
+            // console.log("Response:", result); // Debug log
+
+            // setLoadingFetch(false);
+            // await load();
+
+            try {
+              const response = await fetch("/api/fetch", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(requestBody),
+              });
+
+              if (!response.ok) {
+                console.error(
+                  "Fetch failed:",
+                  response.status,
+                  response.statusText
+                );
+              }
+
+              const result = await response.json();
+              console.log("Fetch result:", result);
+            } catch (error) {
+              console.error("Fetch error:", error);
+            }
+
             setLoadingFetch(false);
             await load();
           }}
@@ -100,8 +164,8 @@ export default function DashboardPage() {
                 senderEmail: sender,
                 mode: "delta",
                 provider,
-                dateFrom: "2025-10-01",
-                dateTo: "2025-10-07",
+                dateFrom,
+                dateTo,
               }),
             });
             setLoadingFetch(false);
